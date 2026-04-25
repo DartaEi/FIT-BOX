@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FIT BOX — Veselīgs uzturs. Bez gatavošanas.</title>
+<meta name="description" content="Personalizēta ēdienkarte aizņemtiem profesionāļiem. Svaigi gatavotas maltītes, pielāgotas Taviem mērķiem, alerģijām un garšai." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #FAFAF6;
+  --bg-alt: #FFFFFF;
+  --text: #0F1F17;
+  --text-muted: #5C6B62;
+  --primary: #1B4332;
+  --primary-hover: #143028;
+  --accent: #B5E48C;
+  --accent-strong: #95D5B2;
+  --border: #E8E6DD;
+  --border-strong: #D4D1C4;
+
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-body: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --radius: 20px;
+  --radius-sm: 12px;
+  --container: 1200px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
+img { max-width: 100%; display: block; }
+
+.container {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* === NAVIGATION === */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(250, 250, 246, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s ease;
+}
+.nav.scrolled { border-bottom-color: var(--border); }
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 0;
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 24px;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.logo-dot {
+  width: 10px;
+  height: 10px;
+  background: var(--primary);
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.nav-links {
+  display: flex;
+  gap: 36px;
+  align-items: center;
+  list-style: none;
+}
+.nav-links a {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-muted);
+  transition: color 0.2s ease;
+}
+.nav-links a:hover { color: var(--text); }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 26px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 15px;
+  transition: all 0.25s ease;
+  cursor: pointer;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+}
+.btn-primary:hover {
+  background: var(--primary-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(27, 67, 50, 0.25);
+}
+.btn-secondary {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+.btn-secondary:hover {
+  background: var(--text);
+  color: #fff;
+  border-color: var(--text);
+}
+.btn-sm { padding: 11px 20px; font-size: 14px; }
+
+.nav-cta { display: inline-flex; }
+.nav-toggle { display: none; }
+
+/* === HERO === */
+.hero {
+  padding: 80px 0 100px;
+  position: relative;
+  overflow: hidden;
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 60px;
+  align-items: center;
+}
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-bottom: 28px;
+}
+.hero-eyebrow::before {
+  content: "";
+  width: 6px; height: 6px;
+  background: var(--primary);
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.hero h1 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(44px, 6vw, 84px);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  margin-bottom: 28px;
+  color: var(--text);
+}
+.hero h1 em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--primary);
+}
+
+.hero-sub {
+  font-size: 19px;
+  line-height: 1.55;
+  color: var(--text-muted);
+  max-width: 520px;
+  margin-bottom: 36px;
+}
+
+.hero-ctas {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 48px;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 48px;
+  flex-wrap: wrap;
+}
+.hero-stat-num {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 32px;
+  color: var(--text);
+  letter-spacing: -0.02em;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.hero-stat-label {
+  font-size: 13px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* Hero visual */
+.hero-visual {
+  position: relative;
+  aspect-ratio: 4/5;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: linear-gradient(135deg, #1B4332 0%, #2D5F46 100%);
+}
+.hero-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+.hero-badge {
+  position: absolute;
+  bottom: 24px;
+  left: 24px;
+  background: var(--bg);
+  padding: 16px 20px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+}
+.hero-badge-icon {
+  width: 40px; height: 40px;
+  background: var(--accent);
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+}
+.hero-badge-text strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+.hero-badge-text span {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.hero-float {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  background: rgba(255,255,255,0.95);
+  padding: 12px 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.hero-float::before {
+  content: "";
+  width: 8px; height: 8px;
+  background: #22c55e;
+  border-radius: 50%;
+  display: inline-block;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* === SECTION BASE === */
+section { padding: 100px 0; }
+.section-eyebrow {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--primary);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: 16px;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(34px, 4.5vw, 56px);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  margin-bottom: 20px;
+  max-width: 720px;
+}
+.section-title em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--primary);
+}
+.section-sub {
+  font-size: 18px;
+  color: var(--text-muted);
+  max-width: 580px;
+  margin-bottom: 64px;
+}
+
+/* === HOW IT WORKS === */
+.how {
+  background: var(--bg-alt);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.how-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  position: relative;
+}
+.how-step {
+  position: relative;
+}
+.how-num {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 64px;
+  color: var(--accent-strong);
+  line-height: 1;
+  margin-bottom: 20px;
+  letter-spacing: -0.02em;
+}
+.how-step h3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 26px;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+  line-height: 1.2;
+}
+.how-step p {
+  font-size: 16px;
+  color: var(--text-muted);
+  line-height: 1.6;
+  max-width: 320px;
+}
+
+/* === PRICING === */
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  align-items: stretch;
+}
+.price-card {
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 36px 32px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: all 0.3s ease;
+}
+.price-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(15, 31, 23, 0.08);
+}
+.price-card.featured {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+.price-card.featured .price-name,
+.price-card.featured .price-sub,
+.price-card.featured .price-features li { color: rgba(255,255,255,0.85); }
+.price-card.featured .price-amount { color: #fff; }
+.price-card.featured .price-features li::before { color: var(--accent); }
+
+.price-badge {
+  position: absolute;
+  top: -12px;
+  left: 32px;
+  background: var(--accent);
+  color: var(--primary);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.price-name {
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+.price-amount {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 56px;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.price-amount sub {
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-muted);
+  vertical-align: baseline;
+  margin-left: 4px;
+}
+.price-card.featured .price-amount sub { color: rgba(255,255,255,0.7); }
+
+.price-sub {
+  font-size: 15px;
+  color: var(--text-muted);
+  margin-bottom: 28px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--border);
+}
+.price-card.featured .price-sub {
+  border-bottom-color: rgba(255,255,255,0.15);
+}
+
+.price-features {
+  list-style: none;
+  margin-bottom: 32px;
+  flex: 1;
+}
+.price-features li {
+  font-size: 15px;
+  padding: 8px 0 8px 28px;
+  position: relative;
+  color: var(--text);
+}
+.price-features li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.price-card .btn {
+  width: 100%;
+}
+.price-card.featured .btn-primary {
+  background: var(--accent);
+  color: var(--primary);
+}
+.price-card.featured .btn-primary:hover {
+  background: #fff;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+/* === FAQ === */
+.faq {
+  background: var(--bg-alt);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.faq-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 80px;
+}
+.faq-list {
+  display: flex;
+  flex-direction: column;
+}
+.faq-item {
+  border-bottom: 1px solid var(--border);
+  padding: 4px 0;
+}
+.faq-item:first-child { border-top: 1px solid var(--border); }
+.faq-item summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 24px 40px 24px 0;
+  font-size: 18px;
+  font-weight: 500;
+  position: relative;
+  transition: color 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary:hover { color: var(--primary); }
+.faq-item summary::after {
+  content: "+";
+  font-size: 28px;
+  font-weight: 300;
+  color: var(--primary);
+  transition: transform 0.3s ease;
+  font-family: var(--font-display);
+}
+.faq-item[open] summary::after {
+  content: "−";
+  transform: rotate(0deg);
+}
+.faq-item p {
+  padding: 0 40px 24px 0;
+  color: var(--text-muted);
+  font-size: 16px;
+  line-height: 1.65;
+  max-width: 640px;
+}
+
+/* === CTA / FORM === */
+.form-section {
+  padding: 120px 0;
+}
+.form-wrap {
+  background: var(--primary);
+  border-radius: 32px;
+  padding: 72px 56px;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+.form-wrap::before {
+  content: "";
+  position: absolute;
+  top: -100px;
+  right: -100px;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(181,228,140,0.2) 0%, transparent 70%);
+  pointer-events: none;
+}
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 64px;
+  align-items: start;
+  position: relative;
+  z-index: 1;
+}
+.form-wrap .section-eyebrow { color: var(--accent); }
+.form-wrap h2 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(32px, 4vw, 48px);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  margin-bottom: 20px;
+  color: #fff;
+}
+.form-wrap h2 em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent);
+}
+.form-wrap p {
+  font-size: 17px;
+  color: rgba(255,255,255,0.8);
+  line-height: 1.6;
+}
+
+.form {
+  display: grid;
+  gap: 16px;
+}
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.form-field { display: flex; flex-direction: column; }
+.form-field label {
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 6px;
+}
+.form-field input,
+.form-field select {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  color: #fff;
+  padding: 14px 16px;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 15px;
+  transition: all 0.2s ease;
+  width: 100%;
+}
+.form-field input::placeholder { color: rgba(255,255,255,0.4); }
+.form-field input:focus,
+.form-field select:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: rgba(255,255,255,0.12);
+}
+.form-field select {
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2'%3e%3cpolyline points='6 9 12 15 18 9'/%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  background-size: 16px;
+  padding-right: 44px;
+}
+.form-field select option { background: var(--primary); color: #fff; }
+
+.form .btn-primary {
+  background: var(--accent);
+  color: var(--primary);
+  margin-top: 8px;
+  padding: 16px 28px;
+  font-size: 16px;
+}
+.form .btn-primary:hover {
+  background: #fff;
+}
+
+.form-error {
+  color: #FFB4B4;
+  font-size: 13px;
+  margin-top: 4px;
+  display: none;
+}
+.form-field.error input,
+.form-field.error select {
+  border-color: #FFB4B4;
+}
+.form-field.error .form-error { display: block; }
+
+.form-success {
+  display: none;
+  text-align: center;
+  padding: 40px 20px;
+}
+.form-success.show { display: block; }
+.form-success-icon {
+  width: 64px; height: 64px;
+  margin: 0 auto 20px;
+  background: var(--accent);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 32px;
+  color: var(--primary);
+}
+.form-success h3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 28px;
+  margin-bottom: 8px;
+  color: #fff;
+}
+.form-success p { color: rgba(255,255,255,0.8); }
+
+/* === FOOTER === */
+footer {
+  background: var(--bg);
+  padding: 60px 0 32px;
+  border-top: 1px solid var(--border);
+}
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 32px;
+}
+.footer-tagline {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 18px;
+  color: var(--text-muted);
+  max-width: 360px;
+}
+.socials {
+  display: flex;
+  gap: 12px;
+}
+.social-link {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  color: var(--text-muted);
+  transition: all 0.2s ease;
+}
+.social-link:hover {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+.footer-bottom a { transition: color 0.2s ease; }
+.footer-bottom a:hover { color: var(--text); }
+
+/* === ANIMATIONS === */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero > * > * { animation: fadeUp 0.8s ease-out backwards; }
+.hero-eyebrow { animation-delay: 0.05s; }
+.hero h1 { animation-delay: 0.15s; }
+.hero-sub { animation-delay: 0.25s; }
+.hero-ctas { animation-delay: 0.35s; }
+.hero-stats { animation-delay: 0.45s; }
+.hero-visual { animation: fadeUp 1s 0.3s ease-out backwards; }
+
+/* === RESPONSIVE === */
+@media (max-width: 900px) {
+  .nav-links { display: none; }
+  .nav-toggle {
+    display: grid;
+    place-items: center;
+    width: 40px; height: 40px;
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+  }
+
+  .hero { padding: 50px 0 70px; }
+  .hero-grid { grid-template-columns: 1fr; gap: 48px; }
+  .hero-visual { aspect-ratio: 1/1; max-width: 500px; }
+  .hero-stats { gap: 32px; }
+  .hero-stat-num { font-size: 26px; }
+
+  section { padding: 70px 0; }
+
+  .how-grid { grid-template-columns: 1fr; gap: 40px; }
+  .pricing-grid { grid-template-columns: 1fr; gap: 16px; }
+  .price-card.featured { order: -1; }
+
+  .faq-grid { grid-template-columns: 1fr; gap: 32px; }
+
+  .form-section { padding: 70px 0; }
+  .form-wrap { padding: 48px 28px; border-radius: 24px; }
+  .form-grid { grid-template-columns: 1fr; gap: 36px; }
+  .form-row { grid-template-columns: 1fr; }
+
+  .footer-inner { flex-direction: column; align-items: flex-start; }
+}
+
+@media (max-width: 480px) {
+  .container { padding: 0 18px; }
+  .hero-ctas { width: 100%; }
+  .hero-ctas .btn { flex: 1; justify-content: center; }
+  .hero-badge { left: 16px; bottom: 16px; padding: 12px 14px; }
+  .hero-float { right: 16px; top: 16px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <div class="container nav-inner">
+    <a href="#" class="logo">
+      <span class="logo-dot"></span>
+      FIT BOX
+    </a>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="#ka-strada">Kā strādā</a></li>
+        <li><a href="#cenas">Cenas</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <a href="#pieteikties" class="btn btn-primary btn-sm nav-cta">Pieteikties</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <span class="hero-eyebrow">Personalizēts uzturs profesionāļiem</span>
+        <h1>Veselīgs uzturs. <em>Bez</em> gatavošanas.</h1>
+        <p class="hero-sub">FIT BOX nogādā svaigi gatavotas, personalizētas maltītes tieši pie Tavām durvīm — pielāgotas Taviem mērķiem, alerģijām un garšai. Bez plānošanas. Bez iepirkšanās. Bez liekas domāšanas.</p>
+        <div class="hero-ctas">
+          <a href="#pieteikties" class="btn btn-primary">Sākt tagad →</a>
+          <a href="#ka-strada" class="btn btn-secondary">Uzzināt vairāk</a>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <div class="hero-stat-num">2 400+</div>
+            <div class="hero-stat-label">Apmierināti klienti</div>
+          </div>
+          <div>
+            <div class="hero-stat-num">4.9 ★</div>
+            <div class="hero-stat-label">Vidējais vērtējums</div>
+          </div>
+          <div>
+            <div class="hero-stat-num">100%</div>
+            <div class="hero-stat-label">Svaigas sastāvdaļas</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=900&auto=format&fit=crop&q=80" alt="Veselīga maltīte FIT BOX kastītē" />
+        <div class="hero-float">Šodien piegādājam</div>
+        <div class="hero-badge">
+          <div class="hero-badge-icon">🥗</div>
+          <div class="hero-badge-text">
+            <strong>Šodienas maltīte</strong>
+            <span>Quinoa bļoda ar lasi</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="ka-strada">
+  <div class="container">
+    <span class="section-eyebrow">Process</span>
+    <h2 class="section-title">Trīs soļi līdz <em>vieglākai</em> nedēļai.</h2>
+    <p class="section-sub">No anketas līdz pirmajai maltītei — mazāk par 48 stundām. Nekad vairs neuztraucies par to, kas būs vakariņās.</p>
+
+    <div class="how-grid">
+      <div class="how-step">
+        <div class="how-num">01</div>
+        <h3>Aizpildi profilu</h3>
+        <p>Pastāsti par saviem mērķiem, alerģijām un garšas priekšrocībām. Aizņem aptuveni 3 minūtes.</p>
+      </div>
+      <div class="how-step">
+        <div class="how-num">02</div>
+        <h3>Saņem ēdienkarti</h3>
+        <p>Mūsu uztura speciālisti izveido nedēļas plānu, kas precīzi pielāgots Tev. Vari to pielāgot vai apstiprināt.</p>
+      </div>
+      <div class="how-step">
+        <div class="how-num">03</div>
+        <h3>Izbaudi piegādi</h3>
+        <p>Svaigi gatavotas maltītes, piegādātas pie Tavām durvīm noteiktās dienās. Atver, sasildi, baudi.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="cenas">
+  <div class="container">
+    <span class="section-eyebrow">Cenu plāni</span>
+    <h2 class="section-title">Izvēlies plānu, kas der <em>Tavam</em> ritmam.</h2>
+    <p class="section-sub">Bez līgumiem. Vari mainīt, pauzēt vai atcelt jebkurā brīdī.</p>
+
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div class="price-name">Lite</div>
+        <div class="price-amount">€49<sub>/ nedēļā</sub></div>
+        <p class="price-sub">5 maltītes nedēļā. Sākumam ideāli — pamēģini, kā tas strādā.</p>
+        <ul class="price-features">
+          <li>5 personalizētas maltītes</li>
+          <li>Pielāgots alerģijām</li>
+          <li>Bezmaksas piegāde Rīgā</li>
+          <li>Iknedēļas izvēle</li>
+        </ul>
+        <a href="#pieteikties" class="btn btn-secondary">Izvēlēties Lite</a>
+      </div>
+
+      <div class="price-card featured">
+        <span class="price-badge">Populārākais</span>
+        <div class="price-name">Standard</div>
+        <div class="price-amount">€89<sub>/ nedēļā</sub></div>
+        <p class="price-sub">10 maltītes nedēļā. Pusdienas un vakariņas — visa darba nedēļa nokārtota.</p>
+        <ul class="price-features">
+          <li>10 personalizētas maltītes</li>
+          <li>Pielāgots alerģijām un mērķiem</li>
+          <li>Bezmaksas piegāde Rīgā un Pierīgā</li>
+          <li>Prioritāra klientu apkalpošana</li>
+          <li>Mēneša uztura konsultācija</li>
+        </ul>
+        <a href="#pieteikties" class="btn btn-primary">Izvēlēties Standard</a>
+      </div>
+
+      <div class="price-card">
+        <div class="price-name">Premium</div>
+        <div class="price-amount">€129<sub>/ nedēļā</sub></div>
+        <p class="price-sub">15 maltītes nedēļā. Brokastis, pusdienas, vakariņas — pilna ērtība.</p>
+        <ul class="price-features">
+          <li>15 personalizētas maltītes</li>
+          <li>Premium sastāvdaļas un proteīns</li>
+          <li>Bezmaksas piegāde visā Latvijā</li>
+          <li>Personīgs uztura konsultants</li>
+          <li>Iknedēļas progresa atskaite</li>
+        </ul>
+        <a href="#pieteikties" class="btn btn-secondary">Izvēlēties Premium</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="container">
+    <div class="faq-grid">
+      <div>
+        <span class="section-eyebrow">FAQ</span>
+        <h2 class="section-title">Bieži uzdoti <em>jautājumi</em>.</h2>
+        <p class="section-sub">Vēl kāds jautājums? Raksti mums uz <a href="mailto:info@fitbox.lv" style="color:var(--primary);text-decoration:underline;">info@fitbox.lv</a> — atbildam 24 stundu laikā.</p>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Kā tiek ņemtas vērā manas alerģijas?</summary>
+          <p>Sākotnējā anketā Tu norādi visas savas alerģijas un nepanesamības. Mūsu sistēma automātiski izslēdz visas attiecīgās sastāvdaļas no Tavas ēdienkartes. Katra maltīte tiek pārbaudīta pirms piegādes — drošība ir mūsu prioritāte numur viens.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Cik bieži notiek piegāde?</summary>
+          <p>Piegādājam divreiz nedēļā — pirmdienās un ceturtdienās. Tu izvēlies sev ērtāku laiku 2 stundu logā. Maltītes tiek piegādātas auksti un saglabā svaigumu līdz 4 dienām ledusskapī.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Vai varu mainīt vai atcelt plānu?</summary>
+          <p>Jā, jebkurā brīdī. Bez līgumiem un soda naudām. Plānu vari pauzēt, mainīt vai pilnībā atcelt savā kontā ar vienu klikšķi. Izmaiņas stājas spēkā nākamajā nedēļā.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Kādas sastāvdaļas izmantojat?</summary>
+          <p>Strādājam tikai ar pārbaudītiem vietējiem piegādātājiem. Dārzeņi un augļi — sezonāli, pēc iespējas no Latvijas saimniecībām. Gaļa un zivis — kvalitatīvs proteīns bez liekām piedevām. Bez konservantiem, bez mononātrija glutamāta.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Cik svaigas ir maltītes?</summary>
+          <p>Visas maltītes tiek pagatavotas ne vairāk kā 24 stundas pirms piegādes. Mēs tās neglabājam noliktavās. No virtuves pie Tavām durvīm — mazāk par dienu.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Kādās pilsētās piegādājat?</summary>
+          <p>Šobrīd piegādājam Rīgā un Pierīgā (Mārupē, Babītē, Ķekavā, Salaspilī, Stopiņos, Ādažos un Carnikavā). Premium plāna klientiem piegādājam visā Latvijā. Strādājam pie paplašināšanās uz Liepāju un Daugavpili 2026. gada vasarā.</p>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORM -->
+<section class="form-section" id="pieteikties">
+  <div class="container">
+    <div class="form-wrap">
+      <div class="form-grid">
+        <div>
+          <span class="section-eyebrow">Pieteikties</span>
+          <h2>Sāc ēst <em>veselīgāk</em> jau nākamnedēļ.</h2>
+          <p>Atstāj savu kontaktinformāciju un mūsu komanda sazināsies 24 stundu laikā, lai izveidotu Tavu personalizēto plānu. Pirmā nedēļa — bez maksas piegāde.</p>
+        </div>
+
+        <form class="form" id="signup-form" novalidate>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="name">Vārds</label>
+              <input type="text" id="name" name="name" placeholder="Tavs vārds" required />
+              <span class="form-error">Lūdzu, ievadi savu vārdu</span>
+            </div>
+            <div class="form-field">
+              <label for="phone">Telefons</label>
+              <input type="tel" id="phone" name="phone" placeholder="+371 ..." required />
+              <span class="form-error">Lūdzu, ievadi telefona numuru</span>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="email">E-pasts</label>
+            <input type="email" id="email" name="email" placeholder="vards@piemers.lv" required />
+            <span class="form-error">Lūdzu, ievadi derīgu e-pasta adresi</span>
+          </div>
+
+          <div class="form-field">
+            <label for="goal">Galvenais mērķis</label>
+            <select id="goal" name="goal" required>
+              <option value="">Izvēlies mērķi...</option>
+              <option value="loss">Svara zaudēšana</option>
+              <option value="muscle">Muskuļu masas pieaugums</option>
+              <option value="healthy">Veselīga ēšana</option>
+              <option value="time">Laika ietaupīšana</option>
+            </select>
+            <span class="form-error">Lūdzu, izvēlies mērķi</span>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Pieteikties bezmaksas konsultācijai →</button>
+        </form>
+
+        <div class="form-success" id="form-success">
+          <div class="form-success-icon">✓</div>
+          <h3>Paldies!</h3>
+          <p>Tava pieteikuma forma ir saņemta. Sazināsimies ar Tevi 24 stundu laikā.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <a href="#" class="logo" style="margin-bottom: 12px;">
+          <span class="logo-dot"></span>
+          FIT BOX
+        </a>
+        <p class="footer-tagline">Veselīgs uzturs aizņemtiem cilvēkiem.</p>
+      </div>
+      <div class="socials">
+        <a href="#" class="social-link" aria-label="Instagram">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg>
+        </a>
+        <a href="#" class="social-link" aria-label="Facebook">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </a>
+        <a href="#" class="social-link" aria-label="TikTok">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-5.86 11.6 6.85 6.85 0 0 0 11.69-4.85V8.83a8.16 8.16 0 0 0 4.77 1.52V6.91a4.85 4.85 0 0 1-1.37-.22z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 FIT BOX. Visas tiesības aizsargātas.</span>
+      <div style="display:flex;gap:24px;">
+        <a href="#">Privātums</a>
+        <a href="#">Noteikumi</a>
+        <a href="mailto:info@fitbox.lv">info@fitbox.lv</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Sticky nav border on scroll
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 10) nav.classList.add('scrolled');
+  else nav.classList.remove('scrolled');
+});
+
+// Form validation
+const form = document.getElementById('signup-form');
+const successEl = document.getElementById('form-success');
+
+function validate(field) {
+  const wrap = field.closest('.form-field');
+  let valid = false;
+  if (field.type === 'email') {
+    valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(field.value.trim());
+  } else if (field.tagName === 'SELECT') {
+    valid = field.value !== '';
+  } else {
+    valid = field.value.trim().length > 1;
+  }
+  wrap.classList.toggle('error', !valid);
+  return valid;
+}
+
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const fields = form.querySelectorAll('input[required], select[required]');
+  let allValid = true;
+  fields.forEach(f => { if (!validate(f)) allValid = false; });
+
+  if (allValid) {
+    form.style.display = 'none';
+    successEl.classList.add('show');
+    successEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+});
+
+form.querySelectorAll('input, select').forEach(f => {
+  f.addEventListener('blur', () => validate(f));
+  f.addEventListener('input', () => {
+    if (f.closest('.form-field').classList.contains('error')) validate(f);
+  });
+});
+</script>
+
+</body>
+</html>
